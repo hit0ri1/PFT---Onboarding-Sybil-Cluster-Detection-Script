@@ -1,0 +1,280 @@
+{
+  "run_metadata": {
+    "input_file": "data\\sample_onboarding_events.json",
+    "event_count": 24,
+    "account_count": 10,
+    "wallet_count": 10,
+    "settings": {
+      "wallet_link_window_minutes": 15,
+      "context_clone_window_minutes": 30,
+      "task_accept_window_minutes": 20,
+      "sequence_window_minutes": 45,
+      "minimum_cluster_accounts": 2,
+      "flag_score_threshold": 35
+    }
+  },
+  "flagged_cluster_count": 2,
+  "flagged_clusters": [
+    {
+      "cluster_id": "cluster_001",
+      "confidence": "high",
+      "score": 119,
+      "account_count": 3,
+      "accounts": [
+        "acct_alpha_001",
+        "acct_alpha_002",
+        "acct_alpha_003"
+      ],
+      "wallets": [
+        "rAlpha111111111111111111111111111111",
+        "rAlpha222222222222222222222222222222",
+        "rAlpha333333333333333333333333333333"
+      ],
+      "ip_prefixes": [
+        "198.51.100.0/24"
+      ],
+      "device_fingerprints": [
+        "dev_shared_red"
+      ],
+      "task_ids": [
+        "task_reward_audit_104"
+      ],
+      "time_range": {
+        "first_event": "2026-06-17T10:00:04Z",
+        "last_event": "2026-06-17T10:07:05Z"
+      },
+      "contributing_signals": [
+        {
+          "type": "wallet_link_burst",
+          "weight": 22,
+          "accounts": [
+            "acct_alpha_001",
+            "acct_alpha_002",
+            "acct_alpha_003"
+          ],
+          "evidence": {
+            "ip_prefix": "198.51.100.0/24",
+            "window_minutes": 15,
+            "event_ids": [
+              "evt-0001",
+              "evt-0002",
+              "evt-0003"
+            ],
+            "first_seen": "2026-06-17T10:00:04Z",
+            "last_seen": "2026-06-17T10:02:03Z"
+          }
+        },
+        {
+          "type": "shared_device_wallet_link",
+          "weight": 24,
+          "accounts": [
+            "acct_alpha_001",
+            "acct_alpha_002",
+            "acct_alpha_003"
+          ],
+          "evidence": {
+            "device_fingerprint": "dev_shared_red",
+            "window_minutes": 15,
+            "event_ids": [
+              "evt-0001",
+              "evt-0002",
+              "evt-0003"
+            ],
+            "first_seen": "2026-06-17T10:00:04Z",
+            "last_seen": "2026-06-17T10:02:03Z"
+          }
+        },
+        {
+          "type": "context_clone",
+          "weight": 25,
+          "accounts": [
+            "acct_alpha_001",
+            "acct_alpha_002",
+            "acct_alpha_003"
+          ],
+          "evidence": {
+            "context_hash": "ctx_clone_airdrop_sql_77",
+            "window_minutes": 30,
+            "event_ids": [
+              "evt-0004",
+              "evt-0005",
+              "evt-0006"
+            ],
+            "first_seen": "2026-06-17T10:03:10Z",
+            "last_seen": "2026-06-17T10:04:50Z"
+          }
+        },
+        {
+          "type": "task_acceptance_burst",
+          "weight": 20,
+          "accounts": [
+            "acct_alpha_001",
+            "acct_alpha_002",
+            "acct_alpha_003"
+          ],
+          "evidence": {
+            "task_id": "task_reward_audit_104",
+            "shared_key": "dev_shared_red",
+            "window_minutes": 20,
+            "event_ids": [
+              "evt-0007",
+              "evt-0008",
+              "evt-0009"
+            ],
+            "first_seen": "2026-06-17T10:05:23Z",
+            "last_seen": "2026-06-17T10:07:05Z"
+          }
+        },
+        {
+          "type": "repeated_onboarding_sequence",
+          "weight": 28,
+          "accounts": [
+            "acct_alpha_001",
+            "acct_alpha_002",
+            "acct_alpha_003"
+          ],
+          "evidence": {
+            "sequence": [
+              "wallet_connected",
+              "context_edited:ctx_clone_airdrop_sql_77",
+              "task_accepted:task_reward_audit_104"
+            ],
+            "window_minutes": 45,
+            "first_started": "2026-06-17T10:00:04Z",
+            "last_started": "2026-06-17T10:02:03Z"
+          }
+        }
+      ],
+      "recommended_action": "hold reward routing pending manual review"
+    },
+    {
+      "cluster_id": "cluster_002",
+      "confidence": "high",
+      "score": 119,
+      "account_count": 3,
+      "accounts": [
+        "acct_beta_001",
+        "acct_beta_002",
+        "acct_beta_003"
+      ],
+      "wallets": [
+        "rBeta1111111111111111111111111111111",
+        "rBeta2222222222222222222222222222222",
+        "rBeta3333333333333333333333333333333"
+      ],
+      "ip_prefixes": [
+        "203.0.113.0/24"
+      ],
+      "device_fingerprints": [
+        "dev_shared_blue"
+      ],
+      "task_ids": [
+        "task_nft_latency_219"
+      ],
+      "time_range": {
+        "first_event": "2026-06-17T11:15:00Z",
+        "last_event": "2026-06-17T11:35:55Z"
+      },
+      "contributing_signals": [
+        {
+          "type": "wallet_link_burst",
+          "weight": 22,
+          "accounts": [
+            "acct_beta_001",
+            "acct_beta_002",
+            "acct_beta_003"
+          ],
+          "evidence": {
+            "ip_prefix": "203.0.113.0/24",
+            "window_minutes": 15,
+            "event_ids": [
+              "evt-0010",
+              "evt-0011",
+              "evt-0012"
+            ],
+            "first_seen": "2026-06-17T11:15:00Z",
+            "last_seen": "2026-06-17T11:19:10Z"
+          }
+        },
+        {
+          "type": "shared_device_wallet_link",
+          "weight": 24,
+          "accounts": [
+            "acct_beta_001",
+            "acct_beta_002",
+            "acct_beta_003"
+          ],
+          "evidence": {
+            "device_fingerprint": "dev_shared_blue",
+            "window_minutes": 15,
+            "event_ids": [
+              "evt-0010",
+              "evt-0011",
+              "evt-0012"
+            ],
+            "first_seen": "2026-06-17T11:15:00Z",
+            "last_seen": "2026-06-17T11:19:10Z"
+          }
+        },
+        {
+          "type": "context_clone",
+          "weight": 25,
+          "accounts": [
+            "acct_beta_001",
+            "acct_beta_002",
+            "acct_beta_003"
+          ],
+          "evidence": {
+            "context_hash": "ctx_clone_validator_ops_12",
+            "window_minutes": 30,
+            "event_ids": [
+              "evt-0013",
+              "evt-0014",
+              "evt-0015"
+            ],
+            "first_seen": "2026-06-17T11:26:30Z",
+            "last_seen": "2026-06-17T11:31:05Z"
+          }
+        },
+        {
+          "type": "task_acceptance_burst",
+          "weight": 20,
+          "accounts": [
+            "acct_beta_001",
+            "acct_beta_002"
+          ],
+          "evidence": {
+            "task_id": "task_nft_latency_219",
+            "shared_key": "dev_shared_blue",
+            "window_minutes": 20,
+            "event_ids": [
+              "evt-0016",
+              "evt-0017"
+            ],
+            "first_seen": "2026-06-17T11:32:40Z",
+            "last_seen": "2026-06-17T11:35:55Z"
+          }
+        },
+        {
+          "type": "repeated_onboarding_sequence",
+          "weight": 28,
+          "accounts": [
+            "acct_beta_001",
+            "acct_beta_002"
+          ],
+          "evidence": {
+            "sequence": [
+              "wallet_connected",
+              "context_edited:ctx_clone_validator_ops_12",
+              "task_accepted:task_nft_latency_219"
+            ],
+            "window_minutes": 45,
+            "first_started": "2026-06-17T11:15:00Z",
+            "last_started": "2026-06-17T11:18:15Z"
+          }
+        }
+      ],
+      "recommended_action": "hold reward routing pending manual review"
+    }
+  ]
+}
